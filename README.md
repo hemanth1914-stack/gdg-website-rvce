@@ -12,7 +12,7 @@
 
 ## 🌐 Live Demo
 
-- **URL:** [https://gdg-rvce.vercel.app]([https://gdg-rvce.vercel.app](https://gdg-website-rvce.vercel.app)) *(replace with your deployment URL)*
+- **URL:** https://gdg-website-rvce.vercel.app
 
 ---
 
