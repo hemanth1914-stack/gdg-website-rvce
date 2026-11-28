@@ -6,9 +6,11 @@ import { ANIMATION_CONFIG } from "@/lib/animation";
 export function HeroHeadlineScroll({
   children,
   className = "",
+  id,
 }: {
   children: React.ReactNode;
   className?: string;
+  id?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -54,7 +56,7 @@ export function HeroHeadlineScroll({
   }, []);
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} id={id} className={className}>
       {children}
     </div>
   );

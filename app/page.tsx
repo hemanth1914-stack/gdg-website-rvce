@@ -22,6 +22,7 @@ import { EventCountdown } from "@/components/EventCountdown";
 import { Reveal } from "@/components/Reveal";
 import { StaggerGroup } from "@/components/StaggerGroup";
 import { HeroHeadlineScroll } from "@/components/HeroHeadlineScroll";
+import { HeroDotField } from "@/components/HeroDotField";
 import { TransitionLink } from "@/components/TransitionLink";
 import { TiltCard } from "@/components/TiltCard";
 import {
@@ -64,82 +65,92 @@ export default function Home() {
   const latestRecap = pastEvents[0];
 
   return (
-    <div className="mx-auto max-w-[1152px] space-y-20 px-4 py-12 sm:space-y-24 sm:px-6 sm:py-16">
-      {/* 1. HERO */}
-      <section aria-labelledby="hero-heading" className="grid gap-10 lg:grid-cols-12 lg:items-center">
-        <HeroHeadlineScroll className="space-y-6 lg:col-span-6">
-          <p className="font-mono text-xs tracking-wider text-muted">
-            {siteConfig.hero.label}
-          </p>
+    <div className="relative w-full">
+      {/* 1. HERO - Full screen width with edge-to-edge dot field background */}
+      <section
+        aria-labelledby="hero-heading"
+        className="relative w-full overflow-hidden pt-12 pb-10 sm:pt-16 sm:pb-12"
+      >
+        <HeroDotField />
 
-          <h1
-            id="hero-heading"
-            className="font-serif text-4xl leading-[1.1] font-medium tracking-tight text-text sm:text-5xl lg:text-[3.35rem]"
-          >
-            {siteConfig.hero.headline}
-          </h1>
+        <div className="mx-auto max-w-[1152px] px-4 sm:px-6 grid gap-10 lg:grid-cols-12 lg:items-center py-2">
+          <HeroHeadlineScroll id="hero-headline-block" className="relative z-10 space-y-6 lg:col-span-6">
+            <p className="font-mono text-xs tracking-wider text-muted">
+              {siteConfig.hero.label}
+            </p>
 
-          <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            {siteConfig.hero.subline}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href={siteConfig.joinUrl}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#1A73E8] px-5 py-3 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#155CC0]"
+            <h1
+              id="hero-heading"
+              className="font-serif text-4xl leading-[1.1] font-medium tracking-tight text-text sm:text-5xl lg:text-[3.35rem]"
             >
-              {siteConfig.hero.primaryCta}
-            </a>
-            <TransitionLink
-              href="/events"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-medium text-text shadow-xs transition-colors hover:bg-surface-2"
+              {siteConfig.hero.headline}
+            </h1>
+
+            <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+              {siteConfig.hero.subline}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href={siteConfig.joinUrl}
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#1A73E8] px-5 py-3 text-sm font-medium text-white shadow-xs transition-colors hover:bg-[#155CC0]"
+              >
+                {siteConfig.hero.primaryCta}
+              </a>
+              <TransitionLink
+                href="/events"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-medium text-text shadow-xs transition-colors hover:bg-surface-2"
+              >
+                <span>{siteConfig.hero.secondaryCta}</span>
+                <ArrowRight className="h-4 w-4 text-muted" aria-hidden="true" />
+              </TransitionLink>
+            </div>
+          </HeroHeadlineScroll>
+
+          <div className="relative z-10 lg:col-span-6">
+            <h2 className="sr-only">Community Pillars</h2>
+            <StaggerGroup
+              variant="zoom-in"
+              className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
             >
-              <span>{siteConfig.hero.secondaryCta}</span>
-              <ArrowRight className="h-4 w-4 text-muted" aria-hidden="true" />
-            </TransitionLink>
+              {siteConfig.heroPillars.map((pillar) => {
+                const Icon = PILLAR_ICONS[pillar.icon];
+                const accent = ACCENT_STYLES[pillar.accent];
+
+                return (
+                  <TiltCard
+                    key={pillar.title}
+                    maxTilt={8}
+                    accent={pillar.accent}
+                    className="h-full rounded-2xl border border-border bg-surface p-5 shadow-xs"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span
+                        className={`tilt-layer-2 inline-flex h-9 w-9 items-center justify-center rounded-xl ${accent.badge}`}
+                      >
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <span
+                        className={`tilt-layer-2 h-2.5 w-2.5 rounded-full ${accent.dot}`}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3 className="tilt-layer-1 mt-4 font-serif text-xl font-medium text-text">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1.5 text-base leading-relaxed text-muted">
+                      {pillar.description}
+                    </p>
+                  </TiltCard>
+                );
+              })}
+            </StaggerGroup>
           </div>
-        </HeroHeadlineScroll>
-
-        <div className="lg:col-span-6">
-          <h2 className="sr-only">Community Pillars</h2>
-          <StaggerGroup
-            variant="zoom-in"
-            className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
-          >
-            {siteConfig.heroPillars.map((pillar) => {
-              const Icon = PILLAR_ICONS[pillar.icon];
-              const accent = ACCENT_STYLES[pillar.accent];
-
-              return (
-                <TiltCard
-                  key={pillar.title}
-                  maxTilt={8}
-                  accent={pillar.accent}
-                  className="h-full rounded-2xl border border-border bg-surface p-5 shadow-xs"
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`tilt-layer-2 inline-flex h-9 w-9 items-center justify-center rounded-xl ${accent.badge}`}
-                    >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <span
-                      className={`tilt-layer-2 h-2.5 w-2.5 rounded-full ${accent.dot}`}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="tilt-layer-1 mt-4 font-serif text-xl font-medium text-text">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-1.5 text-base leading-relaxed text-muted">
-                    {pillar.description}
-                  </p>
-                </TiltCard>
-              );
-            })}
-          </StaggerGroup>
         </div>
       </section>
+
+      {/* REST OF PAGE CONTENT */}
+      <div className="mx-auto max-w-[1152px] space-y-20 px-4 pb-12 sm:space-y-24 sm:px-6 sm:pb-16 pt-10 sm:pt-12">
 
       {/* 2. FEATURED EVENT */}
       <section aria-labelledby="featured-event-heading" className="space-y-5">
@@ -522,6 +533,7 @@ export default function Home() {
           </div>
         </section>
       </Reveal>
+      </div>
     </div>
   );
 }

@@ -328,7 +328,7 @@ async function EventDetailContent({
                 >
                   <Avatar name={speaker.name} size="md" />
                   <div>
-                    <p className="font-serif text-lg font-medium text-text">
+                    <p className="font-serif text-lg font-normal text-text">
                       {speaker.name}
                     </p>
                     <p className="text-xs text-muted">{speaker.role}</p>

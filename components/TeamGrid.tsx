@@ -68,8 +68,8 @@ function MemberCard({
 
         <div className="mt-4 space-y-2">
           <h3
-            className={`tilt-layer-1 font-serif font-medium tracking-tight text-text ${
-              featured ? "text-2xl sm:text-3xl" : "text-xl"
+            className={`tilt-layer-1 font-serif font-normal tracking-tight text-text ${
+              featured ? "text-2xl sm:text-3xl" : "text-[1.35rem]"
             }`}
           >
             {member.name}
