@@ -1,26 +1,405 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ============================================================
+     VIEW TRANSITIONS CONFIGURATION
+     Tweak speed, easing, and slide distance here in one place.
+     (Setting --vt-slide-distance to 100vw gives a full off-screen slide)
+     ============================================================ */
+  --vt-duration: 220ms;
+  --vt-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --vt-slide-distance: 1.5rem;
+
+  /* Theme tokens */
+  --background: #FAF9F5;
+  --surface: #FFFFFF;
+  --surface-2: #F3F1EA;
+  --border: #E5E2D9;
+  --text: #1F1E1D;
+  --muted: #5F5C55;
+  --blue: #1A73E8;
+  --red: #D93025;
+  --yellow: #FBBC04;
+  --green: #188038;
+
+  --brand-blue: #4285F4;
+  --brand-red: #EA4335;
+  --brand-yellow: #FBBC04;
+  --brand-green: #34A853;
+}
+
+/* Mobile responsive tweak for smoother, shorter transitions under 768px */
+@media (max-width: 768px) {
+  :root {
+    --vt-duration: 180ms;
+    --vt-slide-distance: 1rem;
+  }
+}
+
+html.dark {
+  --background: #1C1B19;
+  --surface: #262521;
+  --surface-2: #2E2D29;
+  --border: #3A3833;
+  --text: #F0EEE6;
+  --muted: #B5B1A6;
+  --blue: #8AB4F8;
+  --red: #F28B82;
+  --yellow: #FDD663;
+  --green: #81C995;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-yellow: var(--yellow);
+  --color-green: var(--green);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-red: var(--brand-red);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-green: var(--brand-green);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+}
+
+:focus-visible,
+input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+html.dark .shadow-xs {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* ============================================================
+   SCROLL REVEAL ANIMATIONS
+   - Pure CSS transitions toggled via IntersectionObserver (zero React re-renders)
+   - Automatically disabled under prefers-reduced-motion
+   ============================================================ */
+.reveal-item {
+  --reveal-duration: 520ms;
+  --reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-delay: 0ms;
+  contain: layout style;
+  transition-property: opacity, transform;
+  transition-duration: var(--reveal-duration);
+  transition-timing-function: var(--reveal-easing);
+  transition-delay: var(--reveal-delay);
+}
+
+@media (max-width: 767px) {
+  .reveal-item {
+    --reveal-duration: 340ms;
+  }
+}
+
+.reveal-item[data-reveal-ready="false"] {
+  transition: none !important;
+}
+
+.reveal-item[data-visible="false"] {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+.reveal-item[data-variant="zoom-in"][data-visible="false"] {
+  transform: scale(0.92);
+}
+
+.reveal-item[data-variant="zoom-out"][data-visible="false"] {
+  transform: scale(1.06);
+}
+
+.reveal-item[data-variant="fade-up"][data-visible="false"] {
+  transform: translate3d(0, 16px, 0);
+}
+
+@media (max-width: 767px) {
+  .reveal-item[data-variant="zoom-in"][data-visible="false"] {
+    transform: scale(0.96);
+  }
+  .reveal-item[data-variant="zoom-out"][data-visible="false"] {
+    transform: scale(1.03);
+  }
+  .reveal-item[data-variant="fade-up"][data-visible="false"] {
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+.reveal-item[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-item[data-animating="true"] {
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   3D TILT HOVER EFFECT
+   - Applies directly with CSS variables & direct transform
+   - Disabled on touch-only devices and prefers-reduced-motion
+   ============================================================ */
+.tilt-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --s: 1;
+  --mx: 50%;
+  --my: 50%;
+  --glare-opacity: 0;
+  --tilt-transition: 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  contain: layout style;
+  transition: transform var(--tilt-transition), box-shadow var(--tilt-transition), border-color var(--tilt-transition);
+}
+
+.tilt-card.is-tilting {
+  z-index: 20;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+  box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.12), 0 8px 12px -4px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .tilt-card.is-tilting {
+  box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.tilt-layer-1,
+.tilt-layer-2 {
+  transition: transform 180ms ease-out;
+}
+
+.tilt-card.is-tilting .tilt-layer-1 {
+  transform: translateZ(12px);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.tilt-card.is-tilting .tilt-layer-2 {
+  transform: translateZ(22px);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.tilt-glare {
+  visibility: hidden;
+  opacity: var(--glare-opacity, 0);
+  transition: opacity 250ms ease;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    var(--glare-color-light, rgba(66, 133, 244, 0.12)) 0%,
+    transparent 70%
+  );
+}
+
+.tilt-card.is-tilting .tilt-glare {
+  visibility: visible;
+}
+
+html.dark .tilt-glare {
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    var(--glare-color-dark, rgba(138, 180, 248, 0.16)) 0%,
+    transparent 70%
+  );
+}
+
+/* Touch-only devices get no tilt, only a subtle press feedback */
+@media (hover: none) and (pointer: coarse) {
+  .tilt-card {
+    transform: none !important;
+  }
+  .tilt-card:active {
+    transform: scale(0.985) !important;
+    transition: transform 150ms ease !important;
+  }
+}
+
+/* Keyboard: on :focus-visible show normal focus ring plus small lift (translateY(-2px)), no tilt */
+.tilt-card:focus-visible {
+  transform: translateY(-2px);
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Reduced motion disables tilt, scale, and glare movement completely */
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card {
+    transform: none !important;
+    transition: border-color 200ms ease !important;
+  }
+  .tilt-card:hover {
+    border-color: var(--blue) !important;
+  }
+  .tilt-layer-1,
+  .tilt-layer-2 {
+    transform: none !important;
+  }
+  .tilt-glare {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   VIEW TRANSITIONS (Progressive Enhancement)
+   - Only active when prefers-reduced-motion: no-preference
+   - Only active in browsers supporting view-transition-name
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (view-transition-name: none) {
+    /* 4. ISOLATE ELEMENTS: Assign view-transition-name only during active transitions
+       so normal scrolling stays on the browser's fast compositor path */
+    html[data-vt-active="true"] #site-navbar {
+      view-transition-name: site-nav;
+    }
+
+    html[data-vt-active="true"] #site-footer {
+      view-transition-name: site-footer;
+    }
+
+    html[data-vt-active="true"] #main-content {
+      view-transition-name: page-content;
+    }
+
+    /* Prevent root, navbar, and footer from sliding or animating */
+    ::view-transition-old(root),
+    ::view-transition-new(root),
+    ::view-transition-old(site-nav),
+    ::view-transition-new(site-nav),
+    ::view-transition-old(site-footer),
+    ::view-transition-new(site-footer) {
+      animation: none !important;
+    }
+
+    ::view-transition-group(site-nav),
+    ::view-transition-group(site-footer) {
+      animation: none !important;
+    }
+
+    /* 2. CUSTOM DURATION AND EASING on the shared wrapper */
+    ::view-transition-group(page-content) {
+      animation-duration: var(--vt-duration);
+      animation-timing-function: var(--vt-easing);
+    }
+
+    /* Default transition group settings for shared morphs */
+    ::view-transition-group(*) {
+      animation-duration: var(--vt-duration);
+      animation-timing-function: var(--vt-easing);
+    }
+
+    /* 3. SLIDE OUT / SLIDE IN KEYFRAMES */
+    @keyframes slide-out {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(calc(var(--vt-slide-distance) * -0.5));
+        opacity: 0;
+      }
+    }
+
+    @keyframes slide-in {
+      from {
+        transform: translateX(var(--vt-slide-distance));
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Crossfade fallback keyframes */
+    @keyframes vt-fade-out {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes vt-fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* 1 & 3: Assign animation names to old and new page pseudo-elements */
+    ::view-transition-old(page-content) {
+      animation-name: slide-out;
+    }
+
+    ::view-transition-new(page-content) {
+      animation-name: slide-in;
+    }
+
+    /* 5. SHARED IMAGE TRANSITION MODIFIER:
+       When an event banner is morphing between list and detail,
+       page content uses a gentler crossfade so they don't fight */
+    html[data-vt-shared="true"]::view-transition-old(page-content) {
+      animation-name: vt-fade-out;
+      transform: none !important;
+    }
+
+    html[data-vt-shared="true"]::view-transition-new(page-content) {
+      animation-name: vt-fade-in;
+      transform: none !important;
+    }
+  }
+}
+
+/* 6. REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
