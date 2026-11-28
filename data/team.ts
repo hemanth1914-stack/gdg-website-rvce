@@ -41,8 +41,8 @@ export interface TeamMember {
 
 export const teamMembers: TeamMember[] = [
   {
-    slug: "prarthana-upadhyaya",
-    name: "Prarthana Upadhyaya",
+    slug: "dr-doom",
+    name: "Dr. Doom",
     role: "GDG Lead",
     group: "Leads",
     tag: "<gdg-lead>",
@@ -52,8 +52,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "aniket-kiran-hegde",
-    name: "Aniket Kiran Hegde",
+    slug: "iron-man",
+    name: "Iron Man",
     role: "Development Lead",
     group: "Development",
     tag: "<dev-lead>",
@@ -63,8 +63,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "avishkar-nivas-more",
-    name: "Avishkar Nivas More",
+    slug: "spider-man",
+    name: "Spider-Man",
     role: "Development Lead",
     group: "Development",
     tag: "<dev-lead>",
@@ -74,8 +74,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "sudarshan-sn",
-    name: "Sudarshan SN",
+    slug: "loki",
+    name: "Loki",
     role: "AI/ML Lead",
     group: "AI/ML",
     tag: "<aiml-lead>",
@@ -85,8 +85,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "shraddha-ps",
-    name: "Shraddha PS",
+    slug: "black-widow",
+    name: "Black Widow",
     role: "Cloud Computing Lead",
     group: "Cloud Computing",
     tag: "<cloud-lead>",
@@ -96,8 +96,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "dhruv-patel",
-    name: "Dhruv Patel",
+    slug: "thor",
+    name: "Thor",
     role: "Cloud Computing Lead",
     group: "Cloud Computing",
     tag: "<cloud-lead>",
@@ -107,8 +107,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "rishon-thomas-joby",
-    name: "Rishon Thomas Joby",
+    slug: "hawkeye",
+    name: "Hawkeye",
     role: "Competitive Programming Lead",
     group: "Competitive Programming",
     tag: "<cp-lead>",
@@ -118,8 +118,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "aadhya-r",
-    name: "Aadhya R",
+    slug: "scarlet-witch",
+    name: "Scarlet Witch",
     role: "Open Source Lead",
     group: "Open Source",
     tag: "<oss-lead>",
@@ -129,8 +129,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "priyansh-gupta",
-    name: "Priyansh Gupta",
+    slug: "starlord",
+    name: "StarLord",
     role: "Open Source Lead",
     group: "Open Source",
     tag: "<oss-lead>",
@@ -140,8 +140,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "krish-jeswal",
-    name: "Krish Jeswal",
+    slug: "hulk",
+    name: "Hulk",
     role: "Research Lead",
     group: "Research",
     tag: "<research-lead>",
@@ -151,8 +151,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "aparna-s-jagadeesan",
-    name: "Aparna S Jagadeesan",
+    slug: "miss-marvel",
+    name: "Miss Marvel",
     role: "Research Lead",
     group: "Research",
     tag: "<research-lead>",
@@ -162,8 +162,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "ibrahim-kasheef",
-    name: "Ibrahim Kasheef",
+    slug: "captain-america",
+    name: "Captain America",
     role: "CyberSecurity Lead",
     group: "CyberSecurity",
     tag: "<sec-lead>",
@@ -173,8 +173,8 @@ export const teamMembers: TeamMember[] = [
     links: { linkedin: "#", github: "#", instagram: "#" },
   },
   {
-    slug: "chaitali-jain",
-    name: "Chaitali Jain",
+    slug: "angry-bird",
+    name: "Angry Bird",
     role: "Events Lead",
     group: "Events",
     tag: "<events-lead>",

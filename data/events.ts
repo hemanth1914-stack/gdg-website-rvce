@@ -105,8 +105,8 @@ export const events: CommunityEvent[] = [
       { time: "12:30 PM", title: "Lightning demos & Q&A" },
     ],
     speakers: [
-      { name: "Sudarshan SN", role: "AI/ML Lead, GDG RVCE" },
-      { name: "Prarthana Upadhyaya", role: "GDG Lead, GDG RVCE" },
+      { name: "Loki", role: "AI/ML Lead, GDG RVCE" },
+      { name: "Dr. Doom", role: "GDG Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
   },
@@ -132,7 +132,7 @@ export const events: CommunityEvent[] = [
       { time: "4:15 PM", title: "Wrap-up & next study track resources" },
     ],
     speakers: [
-      { name: "Avishkar Nivas More", role: "Development Lead, GDG RVCE" },
+      { name: "Spider-Man", role: "Development Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
   },
@@ -157,8 +157,8 @@ export const events: CommunityEvent[] = [
       { time: "12:00 PM", title: "Pair coding & live PR reviews" },
     ],
     speakers: [
-      { name: "Aadhya R", role: "Open Source Lead, GDG RVCE" },
-      { name: "Priyansh Gupta", role: "Open Source Lead, GDG RVCE" },
+      { name: "Scarlet Witch", role: "Open Source Lead, GDG RVCE" },
+      { name: "StarLord", role: "Open Source Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
   },
@@ -186,7 +186,7 @@ export const events: CommunityEvent[] = [
     ],
     speakers: [
       { name: "GDG RVCE Junior Core Team", role: "Session Hosts & Game Coordinators" },
-      { name: "Prarthana Upadhyaya", role: "GDG Lead, GDG RVCE" },
+      { name: "Dr. Doom", role: "GDG Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
     recap:
@@ -214,8 +214,8 @@ export const events: CommunityEvent[] = [
       { time: "12:30 PM", title: "Debugging logs & cold starts" },
     ],
     speakers: [
-      { name: "Shraddha PS", role: "Cloud Computing Lead, GDG RVCE" },
-      { name: "Dhruv Patel", role: "Cloud Computing Lead, GDG RVCE" },
+      { name: "Black Widow", role: "Cloud Computing Lead, GDG RVCE" },
+      { name: "Thor", role: "Cloud Computing Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
     recap: "Thirty-eight students packed CSE Lab 3 and deployed their first containerised APIs before lunch. Most questions focused on keeping image sizes small and reading production logs calmly. Slide decks and sample Dockerfiles were shared in the community repo afterward.",
@@ -243,8 +243,8 @@ export const events: CommunityEvent[] = [
       { time: "5:45 PM", title: "Closing notes" },
     ],
     speakers: [
-      { name: "Prarthana Upadhyaya", role: "GDG Lead, GDG RVCE" },
-      { name: "Chaitali Jain", role: "Events Lead, GDG RVCE" },
+      { name: "Dr. Doom", role: "GDG Lead, GDG RVCE" },
+      { name: "Angry Bird", role: "Events Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
     recap: "Fourteen student teams shipped working prototypes in nine hours, ranging from bus-schedule trackers to screen-reader-friendly lab guides. Reviewers highlighted clean typography and thoughtful mobile layouts across the demos. Several teams continued refining their projects into open-source campus tools.",
@@ -270,7 +270,7 @@ export const events: CommunityEvent[] = [
       { time: "6:30 PM", title: "Live redesign critique & Q&A" },
     ],
     speakers: [
-      { name: "Aniket Kiran Hegde", role: "Development Lead, GDG RVCE" },
+      { name: "Iron Man", role: "Development Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
     recap: "Over sixty attendees joined the evening stream and voted on live before-and-after UI makeovers. The token checklist for readable contrast sparked lively discussion in the Q&A. A recording and Figma starter kit were posted for anyone who missed the live session.",
@@ -296,8 +296,8 @@ export const events: CommunityEvent[] = [
       { time: "4:15 PM", title: "Fixing a broken demo app together" },
     ],
     speakers: [
-      { name: "Ibrahim Kasheef", role: "CyberSecurity Lead, GDG RVCE" },
-      { name: "Krish Jeswal", role: "Research Lead, GDG RVCE" },
+      { name: "Captain America", role: "CyberSecurity Lead, GDG RVCE" },
+      { name: "Hulk", role: "Research Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
     recap: "Participants audited three sample club websites and caught dozens of hidden keyboard traps in under twenty minutes. Everyone left with a practical five-point checklist they could run before pushing any frontend PR. The session later inspired the accessibility guidelines for this chapter site.",
@@ -323,7 +323,7 @@ export const events: CommunityEvent[] = [
       { time: "6:50 PM", title: "Structuring /data modules & Q&A" },
     ],
     speakers: [
-      { name: "Rishon Thomas Joby", role: "Competitive Programming Lead, GDG RVCE" },
+      { name: "Hawkeye", role: "Competitive Programming Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
     recap: "First- and second-year students found the clear split between server and client files especially helpful for starter projects. Several attendees stayed back after 7:15 PM to troubleshoot their own App Router folders. Notes from the talk remain pinned in our beginner guide.",
@@ -349,8 +349,8 @@ export const events: CommunityEvent[] = [
       { time: "11:45 AM", title: "Track tables: Web, Cloud, Android & Design" },
     ],
     speakers: [
-      { name: "Aparna S Jagadeesan", role: "Research Lead, GDG RVCE" },
-      { name: "Chaitali Jain", role: "Events Lead, GDG RVCE" },
+      { name: "Miss Marvel", role: "Research Lead, GDG RVCE" },
+      { name: "Angry Bird", role: "Events Lead, GDG RVCE" },
     ],
     registrationUrl: "#",
     recap: "More than ninety students dropped by the IEM Auditorium to chat with track leads and test campus demos firsthand. Freshers signed up across Web, Android, Cloud, and Design study circles. The morning wrapped up with an impromptu group whiteboard session on semester ideas.",
